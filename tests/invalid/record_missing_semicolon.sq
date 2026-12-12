@@ -1,0 +1,6 @@
+record Persoana {
+  string nume
+}
+
+run {
+}

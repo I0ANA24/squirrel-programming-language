@@ -1,0 +1,4 @@
+table<int> numere;
+
+run {
+}
