@@ -3,3 +3,4 @@ context/
 PLAN.md
 build/
 .vscode/
+.editorconfig
