@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+
+mkdir -p build
+bison -d -Wcounterexamples -o build/squirrel.tab.cpp src/squirrel.y
+flex -o build/lex.yy.cpp src/squirrel.l
+g++ -Wall -Wextra -Ibuild -o build/squirrel build/squirrel.tab.cpp build/lex.yy.cpp src/main.cpp
+echo "ok: build/squirrel"
