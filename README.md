@@ -1,1 +1,1 @@
-# squirrel---programming-language
+# squirrel-programming-language
