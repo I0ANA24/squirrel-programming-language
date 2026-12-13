@@ -3,6 +3,8 @@ int yylex(); //functie pentru lexer, care da parserului urmatorul token
 void yyerror(const char* message); //pentru afisarea erorilor
 %}
 
+%define parse.error detailed
+
 %union {
     char* str;
     int ival;

@@ -16,12 +16,14 @@ for f in tests/valid/*.sq; do
 done
 
 for f in tests/invalid/*.sq; do
-    if ./build/squirrel "$f" > /dev/null 2>&1; then
-        echo "FAIL  $f (trebuia respins)"
-        failed=$((failed + 1))
-    else
+    ./build/squirrel "$f" > /dev/null 2>&1
+    code=$?
+    if [ "$code" -eq 1 ]; then
         echo "PASS  $f"
         passed=$((passed + 1))
+    else
+        echo "FAIL  $f (trebuia respins cu eroare, cod $code)"
+        failed=$((failed + 1))
     fi
 done
 

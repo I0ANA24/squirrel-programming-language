@@ -1,4 +1,5 @@
 %{ //cod c++
+#include <cstdio>
 #include <cstring>
 #include <cstdlib>
 #include "squirrel.tab.hpp" //acesta e un fisier generat de Bison, care contine lista de tokens
@@ -50,8 +51,10 @@
 [0-9]+            { yylval.ival = atoi(yytext); return INT_LIT; }
 
 \"[^"\n]*\"   { yylval.str = strndup(yytext + 1, yyleng - 2); return STRING_LIT; }
+\"[^"\n]*     { fprintf(stderr, "error: unclosed string at line %d\n", yylineno); exit(1); }
 
 [ \t\r\n]+   ; // ignoram unul sau mai multe spatii, taburi, carriage return (newline pe windows), newline
-.            { return yytext[0]; }
+[-+*/%<>=!(){};,.]   { return yytext[0]; }
+.            { fprintf(stderr, "error: unexpected character '%s' at line %d\n", yytext, yylineno); exit(1); }
 
 %%
