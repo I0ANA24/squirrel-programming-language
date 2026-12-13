@@ -1,0 +1,8 @@
+record Persoana {
+  record Adresa {
+    string strada;
+  }
+}
+
+run {
+}
