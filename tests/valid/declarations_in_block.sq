@@ -1,0 +1,13 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+run {
+  int x;
+  float f;
+  string s;
+  bool b;
+  Persoana p;
+  table<Persoana> oameni;
+}

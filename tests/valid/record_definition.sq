@@ -1,0 +1,9 @@
+record Persoana {
+  string nume;
+  int varsta;
+  float nota;
+  bool activ;
+}
+
+run {
+}

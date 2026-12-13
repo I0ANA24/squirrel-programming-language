@@ -1,0 +1,13 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+record Echipa {
+  string denumire;
+  Persoana sef;
+  table<Persoana> membri;
+}
+
+run {
+}

@@ -23,7 +23,43 @@ void yyerror(const char* message); //pentru afisarea erorilor
 
 %%
 
-program : RUN '{' '}' // acoladele vin din regula cu . {return yytext[0]}
+program : globals run_block
         ;
 
+globals : %empty
+        | globals global
+        ;
+
+global : var_decl
+        | record_def
+        ;
+
+record_def : RECORD ID '{' field_list '}'
+        ;
+
+field_list : field
+        | field_list field
+        ;
+
+field : type ID ';'
+;
+
+type : TYPE
+| ID
+| TABLE '<' ID '>'
+;
+
+var_decl : type ID ';'
+        ;
+
+run_block : RUN block
+        ;
+
+block : '{' '}'
+| '{' decls '}'
+;
+
+decls : var_decl
+| decls var_decl
+;
 %%

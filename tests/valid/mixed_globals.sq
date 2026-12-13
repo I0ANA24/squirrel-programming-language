@@ -1,0 +1,21 @@
+int total;
+
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+string mesaj;
+
+record Produs {
+  string denumire;
+  float pret;
+}
+
+table<Produs> produse;
+
+run {
+  int i;
+  Produs p;
+}
