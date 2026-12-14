@@ -103,7 +103,6 @@ expr : expr '+' expr
 | ID '(' args ')'
 | ID '{' args '}'
 | INT_LIT
-| INT_LIT
 | FLOAT_LIT
 | STRING_LIT
 | BOOL_LIT
