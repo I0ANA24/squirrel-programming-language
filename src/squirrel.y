@@ -57,9 +57,26 @@ run_block : RUN block
 
 block : '{' '}'
 | '{' decls '}'
+| '{' stmts '}'
+| '{' decls stmts '}'
 ;
 
 decls : var_decl
 | decls var_decl
+;
+
+stmts : stmt
+| stmts stmt
+;
+
+stmt : PRINT '(' expr ')' ';'
+| SHOW '(' expr ')' ';'
+;
+
+expr : INT_LIT
+| FLOAT_LIT
+| STRING_LIT
+| BOOL_LIT
+| ID
 ;
 %%
