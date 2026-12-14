@@ -1,0 +1,4 @@
+run {
+  bool b;
+  Print(b !);
+}

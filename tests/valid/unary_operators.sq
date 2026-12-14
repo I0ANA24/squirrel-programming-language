@@ -1,0 +1,15 @@
+run {
+  int x;
+  float f;
+  bool b;
+  Print(-x);
+  Print(-3.5);
+  Print(-x * 2);
+  Print(- - x);
+  Print(1 - -2);
+  Print(f * -f);
+  Print(!b);
+  Print(!!b);
+  Print(!b && true);
+  Print(!b == false);
+}
