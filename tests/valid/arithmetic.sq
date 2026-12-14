@@ -1,0 +1,9 @@
+run {
+  int x;
+  float f;
+  Print(1 + 2 * 3);
+  Print(10 - 4 - 3);
+  Print(x * 2 + x / 3 - x % 4);
+  Print(f * 2.5 + 1.0);
+  Print("Ana" + "Maria");
+}
