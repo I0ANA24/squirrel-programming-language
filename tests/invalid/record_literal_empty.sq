@@ -1,0 +1,7 @@
+record Persoana {
+  string nume;
+}
+
+run {
+  Print(Persoana{});
+}

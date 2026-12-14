@@ -26,6 +26,7 @@ void yyerror(const char* message); //pentru afisarea erorilor
 %left '+' '-'
 %left '*' '/' '%'
 %right '!' UMINUS
+%left '.'
 
 %start program //de aici incepe parsarea
 
@@ -97,10 +98,19 @@ expr : expr '+' expr
 | '-' expr %prec UMINUS
 | '!' expr
 | '(' expr ')'
+| expr '.' ID
+| ID '(' ')'
+| ID '(' args ')'
+| ID '{' args '}'
+| INT_LIT
 | INT_LIT
 | FLOAT_LIT
 | STRING_LIT
 | BOOL_LIT
 | ID
+;
+
+args : expr
+| args ',' expr
 ;
 %%
