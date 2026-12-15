@@ -1,0 +1,10 @@
+run {
+  int x;
+  bool b;
+  Print((1 + 2) * 3);
+  Print(((x)));
+  Print(-(x + 1));
+  Print(!(x < 3) && b);
+  Print((1 < 2) == (2 < 3));
+  Print((b || false) && (x != 0 || !b));
+}

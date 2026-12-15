@@ -1,0 +1,16 @@
+run {
+  int x;
+  int y;
+  bool b;
+  Print(x < y);
+  Print(x > y);
+  Print(x <= y);
+  Print(x >= y);
+  Print(x == y);
+  Print(x != y);
+  Print(b && true);
+  Print(b || false);
+  Print(x % 2 == 0 && y >= 3 || b);
+  Print(x <= y == true);
+  Print(x + 1 < y * 2);
+}

@@ -1,0 +1,22 @@
+record Persoana {
+  string nume;
+  int varsta;
+  bool activ;
+}
+
+record Echipa {
+  string denumire;
+  Persoana sef;
+}
+
+run {
+  int x;
+  Persoana p;
+  Echipa e;
+  Print(p.varsta + 1 > -p.varsta * 2 && !p.activ);
+  Print(e.sef.nume == (p).nume);
+  Print(f() + f(1, x + 2) * 3);
+  Print(f(g(x), p.nume).varsta || !g());
+  Print(Echipa{"Rosii", Persoana{f(x), -x, true}}.sef.nume);
+  Show(Persoana{"Ana", 20, p.activ});
+}

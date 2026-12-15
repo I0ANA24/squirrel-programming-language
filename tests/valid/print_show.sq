@@ -1,0 +1,16 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+run {
+  int x;
+  Print(x);
+  Print(42);
+  Print(3.14);
+  Print("Ana");
+  Print(true);
+  Show(oameni);
+}

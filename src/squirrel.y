@@ -19,6 +19,15 @@ void yyerror(const char* message); //pentru afisarea erorilor
 %token<ival> INT_LIT BOOL_LIT
 %token<fval> FLOAT_LIT
 
+%left OR
+%left AND
+%nonassoc EQ NEQ
+%nonassoc '<' '>' LE GE
+%left '+' '-'
+%left '*' '/' '%'
+%right '!' UMINUS
+%left '.'
+
 %start program //de aici incepe parsarea
 
 %%
@@ -57,9 +66,50 @@ run_block : RUN block
 
 block : '{' '}'
 | '{' decls '}'
+| '{' stmts '}'
+| '{' decls stmts '}'
 ;
 
 decls : var_decl
 | decls var_decl
+;
+
+stmts : stmt
+| stmts stmt
+;
+
+stmt : PRINT '(' expr ')' ';'
+| SHOW '(' expr ')' ';'
+;
+
+expr : expr '+' expr
+| expr '-' expr
+| expr '*' expr
+| expr '/' expr
+| expr '%' expr
+| expr '<' expr
+| expr '>' expr
+| expr LE expr
+| expr GE expr
+| expr EQ expr
+| expr NEQ expr
+| expr AND expr
+| expr OR expr
+| '-' expr %prec UMINUS
+| '!' expr
+| '(' expr ')'
+| expr '.' ID
+| ID '(' ')'
+| ID '(' args ')'
+| ID '{' args '}'
+| INT_LIT
+| FLOAT_LIT
+| STRING_LIT
+| BOOL_LIT
+| ID
+;
+
+args : expr
+| args ',' expr
 ;
 %%
