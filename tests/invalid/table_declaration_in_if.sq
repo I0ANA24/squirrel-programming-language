@@ -1,0 +1,10 @@
+record Persoana {
+  string nume;
+}
+
+run {
+  int x;
+  if (x > 0) {
+    table<Persoana> t;
+  }
+}

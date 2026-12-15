@@ -1,15 +1,11 @@
-%{ //cod c++
+%{
 #include <cstdio>
 #include <cstring>
 #include <cstdlib>
-#include "squirrel.tab.hpp" //acesta e un fisier generat de Bison, care contine lista de tokens
+#include "squirrel.tab.hpp"
 %}
 
 %option noyywrap nounput noinput yylineno
-/*
-  yylineno: flex numara liniile ca sa putem scrie la ce linie avem eroare
-  noyywrap, nounput, noinput: opresc functii pe care nu le folosim si avertismentele lor
-*/
 
 %%
 
@@ -53,7 +49,7 @@
 \"[^"\n]*\"   { yylval.str = strndup(yytext + 1, yyleng - 2); return STRING_LIT; }
 \"[^"\n]*     { fprintf(stderr, "error: unclosed string at line %d\n", yylineno); exit(1); }
 
-[ \t\r\n]+   ; // ignoram unul sau mai multe spatii, taburi, carriage return (newline pe windows), newline
+[ \t\r\n]+   ;
 [-+*/%<>=!(){};,.]   { return yytext[0]; }
 .            { fprintf(stderr, "error: unexpected character '%s' at line %d\n", yytext, yylineno); exit(1); }
 

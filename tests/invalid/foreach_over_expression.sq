@@ -1,0 +1,4 @@
+run {
+  foreach (r in f()) {
+  }
+}

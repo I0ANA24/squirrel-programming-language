@@ -1,0 +1,6 @@
+run {
+  int x;
+  else {
+    Print(x);
+  }
+}

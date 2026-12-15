@@ -1,0 +1,10 @@
+record Persoana {
+  string nume;
+}
+
+table<Persoana> oameni;
+
+run {
+  foreach (r oameni) {
+  }
+}

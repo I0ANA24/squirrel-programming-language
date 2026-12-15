@@ -1,0 +1,22 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+run {
+  Persoana p;
+  int n;
+  n = 0;
+  p = Persoana{"Ana", 20};
+  foreach (r in oameni) {
+    n = n + 1;
+  }
+  if (n > 0) {
+    Show(oameni);
+  } else {
+    Print(p.nume);
+  }
+  afiseaza(p);
+}

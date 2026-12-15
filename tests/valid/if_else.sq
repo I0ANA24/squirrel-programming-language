@@ -1,0 +1,23 @@
+run {
+  int x;
+  x = 5;
+  if (x > 3) {
+    Print(x);
+  }
+  if (x == 5 && true) {
+    x = 0;
+  } else {
+    x = 1;
+    Print("altfel");
+  }
+  if (x < 0) {
+  } else {
+  }
+  if (x > 0) {
+    if (x > 10) {
+      Print("mare");
+    } else {
+      Print("mic");
+    }
+  }
+}

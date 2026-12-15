@@ -1,0 +1,9 @@
+record P {
+  int a;
+}
+
+run {
+  int x;
+  x = 1;
+  P q;
+}
