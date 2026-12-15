@@ -1,0 +1,30 @@
+int contor;
+
+function int urmator() {
+  contor = contor + 1;
+  return contor;
+}
+
+record Punct {
+  int x;
+  int y;
+}
+
+Punct origine;
+
+function int suma(Punct p) {
+  return p.x + p.y;
+}
+
+function int factorial(int n) {
+  if (n <= 1) {
+    return 1;
+  }
+  return n * factorial(n - 1);
+}
+
+run {
+  Print(urmator());
+  Print(suma(origine));
+  Print(factorial(5));
+}

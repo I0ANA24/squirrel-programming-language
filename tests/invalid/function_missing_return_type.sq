@@ -1,0 +1,6 @@
+function f(int a) {
+  return a;
+}
+
+run {
+}

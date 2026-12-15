@@ -1,0 +1,9 @@
+function int f() {
+  function int g() {
+    return 1;
+  }
+  return 2;
+}
+
+run {
+}

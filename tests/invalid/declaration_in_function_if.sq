@@ -1,0 +1,8 @@
+function void f(int a) {
+  if (a > 0) {
+    int b;
+  }
+}
+
+run {
+}

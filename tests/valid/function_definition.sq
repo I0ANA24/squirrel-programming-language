@@ -1,0 +1,26 @@
+function int aduna(int a, int b) {
+  int t;
+  t = a + b;
+  return t;
+}
+
+function float jumatate(float x) {
+  return x / 2.0;
+}
+
+function bool pozitiv(int x) {
+  return x > 0;
+}
+
+function string salut() {
+  return "salut";
+}
+
+run {
+  int s;
+  s = aduna(1, 2);
+  Print(aduna(s, 3) * 2);
+  Print(jumatate(3.0));
+  Print(pozitiv(s) && true);
+  Print(salut());
+}
