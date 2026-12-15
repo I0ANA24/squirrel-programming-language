@@ -1,0 +1,10 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+run {
+  delete from oameni where varsta > 1
+}

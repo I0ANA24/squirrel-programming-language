@@ -1,0 +1,10 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+run {
+  update oameni set where varsta > 1;
+}

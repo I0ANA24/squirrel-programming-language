@@ -1,0 +1,14 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+run {
+  int prag;
+  prag = 18;
+  update oameni set varsta = 0;
+  update oameni set varsta = varsta + 1 where varsta < prag;
+  update oameni set nume = "anonim", varsta = 99 where nume == "" || varsta > 120;
+}

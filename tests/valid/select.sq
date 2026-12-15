@@ -1,0 +1,27 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+record Nume {
+  string nume;
+}
+
+record Echipa {
+  string denumire;
+  table<Nume> membri;
+}
+
+run {
+  table<Persoana> adulti;
+  table<Nume> nume;
+  Echipa e;
+  select nume, varsta from oameni;
+  select nume from oameni where varsta >= 18;
+  adulti = select nume, varsta from oameni where varsta >= 18;
+  nume = select nume from oameni;
+  e.membri = select nume from adulti where nume != "Ion";
+  Show(adulti);
+}

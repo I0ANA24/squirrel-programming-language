@@ -1,0 +1,20 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+function Persoana creeaza(string n) {
+  Persoana p;
+  p = Persoana{n, 0};
+  return p;
+}
+
+run {
+  Persoana p;
+  p = Persoana{"Ana", 20};
+  insert p into oameni;
+  insert Persoana{"Ion", 31} into oameni;
+  insert creeaza("Maria") into oameni;
+}
