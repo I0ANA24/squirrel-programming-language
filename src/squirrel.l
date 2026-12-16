@@ -2,7 +2,7 @@
 #include <cstdio>
 #include <cstring>
 #include <cstdlib>
-#include "squirrel.tab.hpp"
+#include "squirrel.tab.h"
 %}
 
 %option noyywrap nounput noinput yylineno
