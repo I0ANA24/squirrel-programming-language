@@ -5,13 +5,13 @@ record Persoana {
 
 table<Persoana> oameni;
 
-function Persoana creeaza(string nume, int varsta) {
+function creeaza(string nume, int varsta) : Persoana {
   Persoana p;
   p = Persoana{nume, varsta};
   return p;
 }
 
-function int numara(table<Persoana> t) {
+function numara(table<Persoana> t) : int {
   int n;
   n = 0;
   foreach (r in t) {
@@ -20,11 +20,11 @@ function int numara(table<Persoana> t) {
   return n;
 }
 
-function table<Persoana> toti() {
+function toti() : table<Persoana> {
   return oameni;
 }
 
-function void imbatraneste(Persoana p) {
+function imbatraneste(Persoana p) {
   p.varsta = p.varsta + 1;
 }
 

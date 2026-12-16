@@ -4,3 +4,5 @@ PLAN.md
 build/
 .vscode/
 .editorconfig
+part1-lexer-and-parser.md
+presentation-questions.md

@@ -1,4 +1,4 @@
-function f(int a) {
+function f(int a) : {
   return a;
 }
 

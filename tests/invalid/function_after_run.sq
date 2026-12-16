@@ -1,5 +1,5 @@
 run {
 }
 
-function void f() {
+function f() {
 }

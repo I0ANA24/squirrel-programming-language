@@ -5,7 +5,7 @@ record Persoana {
 
 table<Persoana> oameni;
 
-function int curata(int limita) {
+function curata(int limita) : int {
   int n;
   n = 0;
   delete from oameni where varsta > limita;

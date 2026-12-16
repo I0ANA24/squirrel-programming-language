@@ -1,18 +1,18 @@
-function int aduna(int a, int b) {
+function aduna(int a, int b) : int {
   int t;
   t = a + b;
   return t;
 }
 
-function float jumatate(float x) {
+function jumatate(float x) : float {
   return x / 2.0;
 }
 
-function bool pozitiv(int x) {
+function pozitiv(int x) : bool {
   return x > 0;
 }
 
-function string salut() {
+function salut() : string {
   return "salut";
 }
 

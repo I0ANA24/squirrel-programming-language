@@ -5,7 +5,7 @@ record Persoana {
 
 table<Persoana> oameni;
 
-function Persoana creeaza(string n) {
+function creeaza(string n) : Persoana {
   Persoana p;
   p = Persoana{n, 0};
   return p;

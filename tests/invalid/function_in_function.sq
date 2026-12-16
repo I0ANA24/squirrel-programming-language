@@ -1,5 +1,5 @@
-function int f() {
-  function int g() {
+function f() : int {
+  function g() : int {
     return 1;
   }
   return 2;

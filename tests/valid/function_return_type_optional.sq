@@ -1,0 +1,29 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+function salut() {
+  Print("salut");
+}
+
+function salutExplicit() : void {
+  Print("salut");
+}
+
+function afiseaza(Persoana p, int n) {
+  Print(p.nume);
+  return;
+}
+
+function varsta(Persoana p) : int {
+  return p.varsta;
+}
+
+run {
+  Persoana p;
+  salut();
+  salutExplicit();
+  afiseaza(p, 1);
+  Print(varsta(p));
+}
