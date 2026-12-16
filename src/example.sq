@@ -1,0 +1,124 @@
+record Persoana {
+    string nume;
+    int varsta;
+    float salariu;
+    bool activ;
+}
+
+record Departament {
+    string nume;
+    Persoana sef;
+    table<Persoana> membri;
+    float buget;
+}
+
+table<Persoana> angajati;
+table<Departament> departamente;
+int pragPensie;
+
+function creeaza(string nume, int varsta, float salariu) : Persoana {
+    Persoana p;
+    p = Persoana{nume, varsta, salariu, true};
+    return p;
+}
+
+function factorial(int n) : int {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+function eligibil(Persoana p, int prag) : bool {
+    return p.activ && (p.varsta >= 18 && p.varsta < prag || p.salariu > 10000.0);
+}
+
+function totalSalarii(table<Persoana> t) : float {
+    float total;
+    total = 0.0;
+    foreach (r in t) {
+        if (r.activ) {
+            total = total + r.salariu;
+        }
+    }
+    return total;
+}
+
+function cresteSalarii(float procent) {
+    update angajati set salariu = salariu + salariu * procent / 100.0 where activ && varsta < pragPensie;
+}
+
+function raport(Departament d) : void {
+    Print(d.nume);
+    Print(d.sef.nume);
+    Show(d.membri);
+    if (totalSalarii(d.membri) > d.buget) {
+        Print("buget depasit");
+    } else {
+        Print("in buget");
+    }
+    return;
+}
+
+int contor;
+
+run {
+    Persoana ion;
+    Persoana ana;
+    Departament it;
+    table<Persoana> tineri;
+    int i;
+    float medie;
+    bool gasit;
+
+    pragPensie = 65;
+    ion = creeaza("Ion", 31, 7500.5);
+    ana = Persoana{"Ana", 24, 12000.0, true};
+    insert ion into angajati;
+    insert ana into angajati;
+    insert creeaza("Maria", 70, 4000.0) into angajati;
+    insert Persoana{"Vlad", 17, 0.0, false} into angajati;
+
+    it = Departament{"IT", ana, angajati, 30000.0};
+    it.sef.salariu = it.sef.salariu + 500.0;
+    it.membri = select nume, varsta, salariu, activ from angajati where varsta >= 18;
+
+    tineri = select nume, varsta from angajati where varsta < 30 && !(nume == "Vlad");
+    select nume from angajati;
+
+    cresteSalarii(10.0);
+    update angajati set activ = false where varsta >= pragPensie;
+    update angajati set salariu = 0.0, activ = false;
+    delete from angajati where !activ || salariu <= 0.0;
+
+    contor = 0;
+    gasit = false;
+    foreach (p in angajati) {
+        contor = contor + 1;
+        if (eligibil(p, pragPensie)) {
+            Print(p.nume);
+            if (p.varsta % 2 == 0) {
+                gasit = true;
+            } else {
+                Print(-p.varsta * 2 + (3 - 1) / 2);
+            }
+        }
+        foreach (q in tineri) {
+            if (q.nume != p.nume && q.varsta > p.varsta) {
+                Print(q.nume);
+            }
+        }
+    }
+
+    if (contor > 0) {
+        medie = totalSalarii(angajati) / contor;
+        Print(medie);
+    }
+
+    i = factorial(5);
+    Print(i);
+    Print(creeaza("Test", 1, 1.0).nume);
+    raport(it);
+    Show(tineri);
+    Show(angajati);
+}
