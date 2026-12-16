@@ -1,7 +1,7 @@
-function void nimic() {
+function nimic() {
 }
 
-function void afiseaza(string mesaj, int n) {
+function afiseaza(string mesaj, int n) : void {
   Print(mesaj);
   Print(n);
   return;

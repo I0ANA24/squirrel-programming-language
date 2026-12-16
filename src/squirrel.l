@@ -50,7 +50,7 @@
 \"[^"\n]*     { fprintf(stderr, "error: unclosed string at line %d\n", yylineno); exit(1); }
 
 [ \t\r\n]+   ;
-[-+*/%<>=!(){};,.]   { return yytext[0]; }
+[-+*/%<>=!(){};,.:]   { return yytext[0]; }
 .            { fprintf(stderr, "error: unexpected character '%s' at line %d\n", yytext, yylineno); exit(1); }
 
 %%

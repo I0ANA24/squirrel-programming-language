@@ -1,4 +1,4 @@
-function int (int a) {
+function (int a) : int {
   return a;
 }
 

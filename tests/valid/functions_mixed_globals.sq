@@ -1,6 +1,6 @@
 int contor;
 
-function int urmator() {
+function urmator() : int {
   contor = contor + 1;
   return contor;
 }
@@ -12,11 +12,11 @@ record Punct {
 
 Punct origine;
 
-function int suma(Punct p) {
+function suma(Punct p) : int {
   return p.x + p.y;
 }
 
-function int factorial(int n) {
+function factorial(int n) : int {
   if (n <= 1) {
     return 1;
   }

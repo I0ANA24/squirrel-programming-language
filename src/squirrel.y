@@ -9,7 +9,7 @@ void yyerror(const char* message);
     char* str;
     int ival;
     float fval;
-}
+} 
 
 %token RECORD FUNCTION RUN TABLE IF ELSE FOREACH IN RETURN
 %token INSERT INTO UPDATE SET DELETE FROM SELECT WHERE
@@ -44,8 +44,12 @@ global : var_decl
         | func_def
         ;
 
-func_def : FUNCTION ret_type ID '(' ')' block
-| FUNCTION ret_type ID '(' params ')' block
+func_def : FUNCTION ID '(' ')' ret_opt block
+| FUNCTION ID '(' params ')' ret_opt block
+;
+
+ret_opt : %empty
+| ':' ret_type
 ;
 
 ret_type : type

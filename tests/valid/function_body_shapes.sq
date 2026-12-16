@@ -1,9 +1,9 @@
-function void doar_declaratii() {
+function doar_declaratii() {
   int a;
   string s;
 }
 
-function int doar_instructiuni(int x) {
+function doar_instructiuni(int x) : int {
   if (x > 0) {
     return 1;
   } else {
@@ -11,7 +11,7 @@ function int doar_instructiuni(int x) {
   }
 }
 
-function int semn(int x) {
+function semn(int x) : int {
   int r;
   if (x < 0) {
     r = -1;

@@ -1,4 +1,4 @@
-function int f(int a);
+function f(int a) : int;
 
 run {
 }
