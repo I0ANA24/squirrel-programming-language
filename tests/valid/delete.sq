@@ -1,0 +1,12 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+run {
+  delete from oameni where varsta < 18;
+  delete from oameni where nume == "Ana" && !(varsta > 30);
+  delete from oameni;
+}

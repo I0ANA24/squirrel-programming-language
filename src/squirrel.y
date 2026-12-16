@@ -104,6 +104,29 @@ stmt : PRINT '(' expr ')' ';'
 | FOREACH '(' ID IN ID ')' body
 | RETURN expr ';'
 | RETURN ';'
+| INSERT expr INTO ID ';'
+| UPDATE ID SET set_list where_opt ';'
+| DELETE FROM ID where_opt ';'
+| select_q ';'
+| lvalue '=' select_q ';'
+;
+
+select_q : SELECT field_names FROM ID where_opt
+;
+
+field_names : ID
+| field_names ',' ID
+;
+
+set_list : set_item
+| set_list ',' set_item
+;
+
+set_item : ID '=' expr
+;
+
+where_opt : %empty
+| WHERE expr
 ;
 
 lvalue : ID

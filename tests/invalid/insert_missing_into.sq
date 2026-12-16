@@ -1,0 +1,10 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+run {
+  insert Persoana{"Ana", 20} oameni;
+}

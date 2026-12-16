@@ -1,0 +1,27 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+function int curata(int limita) {
+  int n;
+  n = 0;
+  delete from oameni where varsta > limita;
+  foreach (r in oameni) {
+    n = n + 1;
+    update oameni set varsta = r.varsta where nume == r.nume;
+  }
+  return n;
+}
+
+run {
+  table<Persoana> tineri;
+  if (curata(100) > 0) {
+    tineri = select nume, varsta from oameni where varsta < 30;
+    insert Persoana{"Nou", 1} into tineri;
+  } else {
+    select nume from oameni;
+  }
+}
