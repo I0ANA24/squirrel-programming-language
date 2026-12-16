@@ -1,0 +1,7 @@
+run {
+  int x;
+  x = 2;
+  f();
+  f(x);
+  g(x + 1, "text", h(x));
+}

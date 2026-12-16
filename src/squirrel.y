@@ -1,6 +1,6 @@
 %{
-int yylex(); //functie pentru lexer, care da parserului urmatorul token
-void yyerror(const char* message); //pentru afisarea erorilor
+int yylex();
+void yyerror(const char* message);
 %}
 
 %define parse.error detailed
@@ -28,7 +28,7 @@ void yyerror(const char* message); //pentru afisarea erorilor
 %right '!' UMINUS
 %left '.'
 
-%start program //de aici incepe parsarea
+%start program
 
 %%
 
@@ -80,6 +80,22 @@ stmts : stmt
 
 stmt : PRINT '(' expr ')' ';'
 | SHOW '(' expr ')' ';'
+| lvalue '=' expr ';'
+| ID '(' ')' ';'
+| ID '(' args ')' ';'
+| IF '(' expr ')' body
+| IF '(' expr ')' body ELSE body
+| FOREACH '(' ID IN ID ')' body
+| RETURN expr ';'
+| RETURN ';'
+;
+
+lvalue : ID
+| lvalue '.' ID
+;
+
+body : '{' '}'
+| '{' stmts '}'
 ;
 
 expr : expr '+' expr

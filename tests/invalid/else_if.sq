@@ -1,0 +1,8 @@
+run {
+  int x;
+  if (x > 0) {
+    Print(1);
+  } else if (x < 0) {
+    Print(2);
+  }
+}

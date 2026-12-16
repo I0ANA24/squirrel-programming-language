@@ -1,0 +1,5 @@
+run {
+  int x;
+  x = 1;
+  int y;
+}

@@ -1,0 +1,21 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+record Echipa {
+  string denumire;
+  Persoana sef;
+}
+
+run {
+  int x;
+  Persoana p;
+  Echipa e;
+  x = 1;
+  x = x * 2 + 1;
+  p = Persoana{"Ana", 20};
+  p.varsta = p.varsta + 1;
+  e.sef = p;
+  e.sef.nume = "Maria";
+}

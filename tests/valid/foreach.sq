@@ -1,0 +1,20 @@
+record Persoana {
+  string nume;
+  int varsta;
+}
+
+table<Persoana> oameni;
+
+run {
+  int total;
+  total = 0;
+  foreach (r in oameni) {
+    Print(r.nume);
+    total = total + r.varsta;
+    if (r.varsta > 18) {
+      Print("adult");
+    }
+  }
+  foreach (r in oameni) {
+  }
+}

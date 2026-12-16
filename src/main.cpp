@@ -1,11 +1,11 @@
 #include <cstdio>
 #include <iostream>
 
-extern FILE *yyin; //de aici  citeste lexerul
-extern int yylineno; //linia curenta, numarata de flex
-int yyparse(); //functia parserului: ea porneste analiza si cere tokenuri de la lexer
+extern FILE *yyin;
+extern int yylineno;
+int yyparse();
 
-void yyerror(const char *message) //afiseaza eroarea
+void yyerror(const char *message)
 {
     std::cerr << "error: " << message << " at line " << yylineno << std::endl;
 }
@@ -23,7 +23,7 @@ int main(int argc, char **argv)
         std::cerr << "cannot open " << argv[1] << std::endl;
         return 2;
     }
-    int result = yyparse(); //returneaza 0 daca inputul respecta gramatica si 1 pentru eroare de sintaxa
+    int result = yyparse();
     fclose(yyin);
     return result;
 }
