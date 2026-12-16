@@ -41,7 +41,23 @@ globals : %empty
 
 global : var_decl
         | record_def
+        | func_def
         ;
+
+func_def : FUNCTION ret_type ID '(' ')' block
+| FUNCTION ret_type ID '(' params ')' block
+;
+
+ret_type : type
+| VOID
+;
+
+params : param
+| params ',' param
+;
+
+param : type ID
+;
 
 record_def : RECORD ID '{' field_list '}'
         ;

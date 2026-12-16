@@ -1,0 +1,13 @@
+function void nimic() {
+}
+
+function void afiseaza(string mesaj, int n) {
+  Print(mesaj);
+  Print(n);
+  return;
+}
+
+run {
+  nimic();
+  afiseaza("gata", 3);
+}

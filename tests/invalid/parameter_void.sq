@@ -1,0 +1,6 @@
+function int f(void a) {
+  return 1;
+}
+
+run {
+}
